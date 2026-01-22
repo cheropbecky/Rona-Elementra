@@ -72,8 +72,6 @@ const Navbar = () => {
 
           {/* Icons */}
           <div className="hidden md:flex items-center space-x-2">
-            <NavIcon icon={Search} label="Search" />
-            <NavIcon icon={User} label="My Profile" />
             <NavIcon icon={Heart} label="Like" count={2} badgeColor="bg-[#FF6B8B]" />
             <NavIcon icon={ShoppingBag} label="Shop Now" count={cartCount} badgeColor="bg-[#8B5FBF]" />
           </div>

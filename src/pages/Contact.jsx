@@ -70,33 +70,42 @@ const Contact = () => {
   ];
 
   return (
-    <div>
+    <div className="overflow-x-hidden">
       {/* Hero Section */}
       <div
-        className="relative h-100 rounded-b-3xl overflow-hidden animate-fadeIn"
+        className="relative h-[60vh] md:h-120 rounded-b-3xl overflow-hidden"
         style={{
           backgroundImage: 'url(https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=2000)',
           backgroundSize: 'cover',
           backgroundPosition: 'center'
         }}
+        data-aos="fade-up"
       >
-        <div className="absolute inset-0 bg-linear-to-r from-[#8B5FBF]/80 via-[#FF6B8B]/80 to-transparent"></div>
-        <div className="relative z-10 h-full flex items-center px-6">
+        <div className="absolute inset-0 bg-linear-to-r from-pink-500 via-[#FF6B8B]/50 to-transparent"></div>
+        <div className="relative z-10 h-full flex items-center px-4 sm:px-6">
           <div className="max-w-7xl mx-auto w-full">
-            <h1 className="text-5xl md:text-6xl font-serif font-bold text-white mb-6">
+            <h1 
+              className="text-transparent font-serif bg-clip-text bg-linear-to-r from-white to-purple-500 text-5xl sm:text-7xl md:text-8xl font-bold mb-4"
+              data-aos="fade-up"
+              data-aos-delay="200"
+            >
               Connect With Us
             </h1>
-            <p className="text-xl text-white/90 max-w-2xl">
+            <p 
+              className="text-lg sm:text-xl font-bold font-serif text-white/90 max-w-2xl leading-relaxed"
+              data-aos="fade-up"
+              data-aos-delay="400"
+            >
               Begin your journey to bespoke elegance. Schedule a consultation or visit our atelier.
             </p>
           </div>
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-6 py-24">
-        <div className="grid lg:grid-cols-2 gap-16">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 md:py-24">
+        <div className="grid lg:grid-cols-2 gap-12 md:gap-16">
           {/* Contact Form */}
-          <div className="animate-slideIn">
+          <div data-aos="fade-right">
             <div className="mb-10">
               <h2 className="text-3xl font-serif font-bold text-[#2D3047] mb-4">
                 Start Your Design Journey
@@ -107,8 +116,8 @@ const Contact = () => {
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-6">
-              <div className="grid md:grid-cols-2 gap-6">
-                <div>
+              <div className="grid sm:grid-cols-2 gap-6">
+                <div data-aos="fade-up" data-aos-delay="100">
                   <label className="block text-sm font-medium text-[#2D3047] mb-2">
                     Full Name *
                   </label>
@@ -122,7 +131,7 @@ const Contact = () => {
                     placeholder="Enter your name"
                   />
                 </div>
-                <div>
+                <div data-aos="fade-up" data-aos-delay="200">
                   <label className="block text-sm font-medium text-[#2D3047] mb-2">
                     Email Address *
                   </label>
@@ -138,7 +147,7 @@ const Contact = () => {
                 </div>
               </div>
 
-              <div>
+              <div data-aos="fade-up" data-aos-delay="300">
                 <label className="block text-sm font-medium text-[#2D3047] mb-2">
                   Phone Number
                 </label>
@@ -152,7 +161,7 @@ const Contact = () => {
                 />
               </div>
 
-              <div>
+              <div data-aos="fade-up" data-aos-delay="400">
                 <label className="block text-sm font-medium text-[#2D3047] mb-2">
                   Service Interested In *
                 </label>
@@ -170,7 +179,7 @@ const Contact = () => {
                 </select>
               </div>
 
-              <div>
+              <div data-aos="fade-up" data-aos-delay="500">
                 <label className="block text-sm font-medium text-[#2D3047] mb-2">
                   Tell Us About Your Vision *
                 </label>
@@ -187,6 +196,8 @@ const Contact = () => {
 
               <button
                 type="submit"
+                data-aos="zoom-in"
+                data-aos-delay="600"
                 className="group w-full bg-linear-to-r from-[#8B5FBF] to-[#FF6B8B] text-white px-8 py-4 rounded-xl font-semibold text-lg hover:shadow-2xl hover:shadow-[#8B5FBF]/30 transition-all duration-300 flex items-center justify-center gap-3"
               >
                 {isSubmitted ? 'Message Sent!' : 'Schedule Consultation'}
@@ -204,33 +215,38 @@ const Contact = () => {
           </div>
 
           {/* Contact Info & Map */}
-          <div className="animate-slideIn">
-            {/* Contact Information */}
-            <div className="grid sm:grid-cols-2 gap-6 mb-12">
+          <div data-aos="fade-left">
+            {/* Contact Information Grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 md:gap-6 mb-12">
               {contactInfo.map((info, index) => (
                 <div
                   key={index}
+                  data-aos="zoom-in"
+                  data-aos-delay={index * 150}
                   className="bg-white rounded-2xl p-6 border border-[#F0EBFF] hover:shadow-xl transition-shadow duration-300"
                 >
-                  <div className="w-14 h-14 bg-linear-to-br from-[#8B5FBF] to-[#FF6B8B] rounded-xl flex items-center justify-center text-white mb-4">
+                  <div className="w-12 h-12 md:w-14 md:h-14 bg-linear-to-br from-[#8B5FBF] to-[#FF6B8B] rounded-xl flex items-center justify-center text-white mb-4">
                     {info.icon}
                   </div>
                   <h3 className="font-bold text-lg text-[#2D3047] mb-2">{info.title}</h3>
-                  <p className="text-[#8B5FBF] font-medium mb-1">{info.details}</p>
+                  <p className="text-[#8B5FBF] font-medium mb-1 wrap-break-words">{info.details}</p>
                   <p className="text-sm text-[#5D5A7D]">{info.description}</p>
                 </div>
               ))}
             </div>
 
             {/* Social Media */}
-            <div className="bg-linear-to-br from-[#F8F5FF] to-white rounded-2xl p-8 border border-[#F0EBFF] mb-12">
+            <div 
+              className="bg-linear-to-br from-[#F8F5FF] to-white rounded-2xl p-6 md:p-8 border border-[#F0EBFF] mb-12"
+              data-aos="fade-up"
+            >
               <h3 className="text-2xl font-serif font-bold text-[#2D3047] mb-6">
                 Follow Our Journey
               </h3>
               <p className="text-[#5D5A7D] mb-8">
                 Get a behind-the-scenes look at our design process, new collections, and client stories.
               </p>
-              <div className="flex gap-4">
+              <div className="flex flex-wrap gap-4">
                 <a
                   href="#"
                   className="w-12 h-12 bg-[#8B5FBF] text-white rounded-full flex items-center justify-center hover:bg-[#7A4FAD] transition-colors"
@@ -254,12 +270,13 @@ const Contact = () => {
 
             {/* Atelier Image */}
             <div
-              className="relative h-64 rounded-2xl overflow-hidden group"
+              className="relative h-48 md:h-64 rounded-2xl overflow-hidden group"
               style={{
                 backgroundImage: 'url(https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1200)',
                 backgroundSize: 'cover',
                 backgroundPosition: 'center'
               }}
+              data-aos="zoom-in"
             >
               <div className="absolute inset-0 bg-linear-to-t from-black/70 via-transparent to-transparent"></div>
               <div className="absolute bottom-0 left-0 right-0 p-6">
