@@ -72,15 +72,15 @@ const Contact = () => {
   return (
     <div>
       {/* Hero Section */}
-      <div 
-        className="relative h-[400px] rounded-b-3xl overflow-hidden"
+      <div
+        className="relative h-100 rounded-b-3xl overflow-hidden animate-fadeIn"
         style={{
           backgroundImage: 'url(https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=2000)',
           backgroundSize: 'cover',
           backgroundPosition: 'center'
         }}
       >
-        <div className="absolute inset-0 bg-gradient-to-r from-[#8B5FBF]/80 via-[#FF6B8B]/80 to-transparent"></div>
+        <div className="absolute inset-0 bg-linear-to-r from-[#8B5FBF]/80 via-[#FF6B8B]/80 to-transparent"></div>
         <div className="relative z-10 h-full flex items-center px-6">
           <div className="max-w-7xl mx-auto w-full">
             <h1 className="text-5xl md:text-6xl font-serif font-bold text-white mb-6">
@@ -96,7 +96,7 @@ const Contact = () => {
       <div className="max-w-7xl mx-auto px-6 py-24">
         <div className="grid lg:grid-cols-2 gap-16">
           {/* Contact Form */}
-          <div>
+          <div className="animate-slideIn">
             <div className="mb-10">
               <h2 className="text-3xl font-serif font-bold text-[#2D3047] mb-4">
                 Start Your Design Journey
@@ -187,14 +187,14 @@ const Contact = () => {
 
               <button
                 type="submit"
-                className="group w-full bg-gradient-to-r from-[#8B5FBF] to-[#FF6B8B] text-white px-8 py-4 rounded-xl font-semibold text-lg hover:shadow-2xl hover:shadow-[#8B5FBF]/30 transition-all duration-300 flex items-center justify-center gap-3"
+                className="group w-full bg-linear-to-r from-[#8B5FBF] to-[#FF6B8B] text-white px-8 py-4 rounded-xl font-semibold text-lg hover:shadow-2xl hover:shadow-[#8B5FBF]/30 transition-all duration-300 flex items-center justify-center gap-3"
               >
                 {isSubmitted ? 'Message Sent!' : 'Schedule Consultation'}
                 {!isSubmitted && <Send className="w-5 h-5 group-hover:translate-x-2 transition-transform" />}
               </button>
 
               {isSubmitted && (
-                <div className="p-4 bg-gradient-to-r from-[#00C9B7]/10 to-[#00C9B7]/5 rounded-xl border border-[#00C9B7]/20">
+                <div className="p-4 bg-linear-to-r from-[#00C9B7]/10 to-[#00C9B7]/5 rounded-xl border border-[#00C9B7]/20">
                   <p className="text-[#00C9B7] text-center font-medium">
                     Thank you! Our team will contact you within 24 hours.
                   </p>
@@ -204,15 +204,15 @@ const Contact = () => {
           </div>
 
           {/* Contact Info & Map */}
-          <div>
+          <div className="animate-slideIn">
             {/* Contact Information */}
             <div className="grid sm:grid-cols-2 gap-6 mb-12">
               {contactInfo.map((info, index) => (
-                <div 
+                <div
                   key={index}
                   className="bg-white rounded-2xl p-6 border border-[#F0EBFF] hover:shadow-xl transition-shadow duration-300"
                 >
-                  <div className="w-14 h-14 bg-gradient-to-br from-[#8B5FBF] to-[#FF6B8B] rounded-xl flex items-center justify-center text-white mb-4">
+                  <div className="w-14 h-14 bg-linear-to-br from-[#8B5FBF] to-[#FF6B8B] rounded-xl flex items-center justify-center text-white mb-4">
                     {info.icon}
                   </div>
                   <h3 className="font-bold text-lg text-[#2D3047] mb-2">{info.title}</h3>
@@ -223,7 +223,7 @@ const Contact = () => {
             </div>
 
             {/* Social Media */}
-            <div className="bg-gradient-to-br from-[#F8F5FF] to-white rounded-2xl p-8 border border-[#F0EBFF] mb-12">
+            <div className="bg-linear-to-br from-[#F8F5FF] to-white rounded-2xl p-8 border border-[#F0EBFF] mb-12">
               <h3 className="text-2xl font-serif font-bold text-[#2D3047] mb-6">
                 Follow Our Journey
               </h3>
@@ -231,20 +231,20 @@ const Contact = () => {
                 Get a behind-the-scenes look at our design process, new collections, and client stories.
               </p>
               <div className="flex gap-4">
-                <a 
-                  href="#" 
+                <a
+                  href="#"
                   className="w-12 h-12 bg-[#8B5FBF] text-white rounded-full flex items-center justify-center hover:bg-[#7A4FAD] transition-colors"
                 >
                   <Instagram className="w-6 h-6" />
                 </a>
-                <a 
-                  href="#" 
+                <a
+                  href="#"
                   className="w-12 h-12 bg-[#2D3047] text-white rounded-full flex items-center justify-center hover:bg-[#1C1F2F] transition-colors"
                 >
                   <Facebook className="w-6 h-6" />
                 </a>
-                <a 
-                  href="#" 
+                <a
+                  href="#"
                   className="w-12 h-12 bg-[#00C9B7] text-white rounded-full flex items-center justify-center hover:bg-[#00B0A0] transition-colors"
                 >
                   <Twitter className="w-6 h-6" />
@@ -253,7 +253,7 @@ const Contact = () => {
             </div>
 
             {/* Atelier Image */}
-            <div 
+            <div
               className="relative h-64 rounded-2xl overflow-hidden group"
               style={{
                 backgroundImage: 'url(https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1200)',
@@ -261,7 +261,7 @@ const Contact = () => {
                 backgroundPosition: 'center'
               }}
             >
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
+              <div className="absolute inset-0 bg-linear-to-t from-black/70 via-transparent to-transparent"></div>
               <div className="absolute bottom-0 left-0 right-0 p-6">
                 <h3 className="text-xl font-bold text-white mb-2">Visit Our Atelier</h3>
                 <p className="text-white/80 text-sm">Experience luxury fashion in our New York studio</p>

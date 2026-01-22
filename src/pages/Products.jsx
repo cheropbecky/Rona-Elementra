@@ -138,15 +138,15 @@ const Products = () => {
     }
   ];
 
-  const filteredProducts = activeCategory === 'all' 
-    ? products 
+  const filteredProducts = activeCategory === 'all'
+    ? products
     : products.filter(product => product.category === activeCategory);
 
   return (
     <div className="py-12 px-6">
       {/* Hero Banner */}
-      <div 
-        className="relative h-[400px] rounded-3xl overflow-hidden mb-16"
+      <div
+        className="relative h-[400px] rounded-3xl overflow-hidden mb-16 animate-fadeIn"
         style={{
           backgroundImage: 'url(https://images.unsplash.com/photo-1558769132-cb1a40ed0ada?auto=format&fit=crop&w=2000)',
           backgroundSize: 'cover',
@@ -156,10 +156,10 @@ const Products = () => {
         <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/50 to-transparent"></div>
         <div className="relative z-10 h-full flex items-center px-12">
           <div>
-            <h1 className="text-5xl md:text-6xl font-serif font-bold text-white mb-6">
+            <h1 className="text-5xl md:text-6xl font-serif font-bold text-white mb-6 animate-slideIn">
               The Collection
             </h1>
-            <p className="text-xl text-white/90 max-w-xl">
+            <p className="text-xl text-white/90 max-w-xl animate-slideIn">
               Explore our curated selection of designer pieces, each crafted with precision and passion.
             </p>
           </div>
@@ -168,34 +168,32 @@ const Products = () => {
 
       <div className="max-w-7xl mx-auto">
         {/* Categories & Filters */}
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-12 gap-6">
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-12 gap-6 animate-slideIn">
           <div className="flex flex-wrap gap-4">
             {categories.map((category) => (
               <button
                 key={category.id}
                 onClick={() => setActiveCategory(category.id)}
-                className={`px-6 py-3 rounded-full transition-all duration-300 ${
-                  activeCategory === category.id
+                className={`px-6 py-3 rounded-full transition-all duration-300 ${activeCategory === category.id
                     ? 'bg-gradient-to-r from-[#8B5FBF] to-[#FF6B8B] text-white shadow-lg'
                     : 'bg-white text-[#5D5A7D] hover:bg-[#F8F5FF] border border-[#F0EBFF]'
-                }`}
+                  }`}
               >
                 <span className="font-medium">{category.name}</span>
-                <span className={`ml-2 text-sm ${
-                  activeCategory === category.id ? 'text-white/90' : 'text-[#8B5FBF]'
-                }`}>
+                <span className={`ml-2 text-sm ${activeCategory === category.id ? 'text-white/90' : 'text-[#8B5FBF]'
+                  }`}>
                   ({category.count})
                 </span>
               </button>
             ))}
           </div>
-          
+
           <div className="flex items-center gap-4">
             <div className="flex items-center gap-2 text-[#5D5A7D]">
               <Filter className="w-4 h-4" />
               <span className="font-medium">Sort by:</span>
             </div>
-            <select 
+            <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value)}
               className="bg-white border border-[#F0EBFF] rounded-full px-4 py-2 focus:outline-none focus:ring-2 focus:ring-[#8B5FBF] text-[#5D5A7D]"
@@ -212,19 +210,19 @@ const Products = () => {
         {/* Product Grid */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
           {filteredProducts.map((product) => (
-            <div 
+            <div
               key={product.id}
-              className="group bg-white rounded-2xl overflow-hidden hover:shadow-2xl transition-all duration-500 border border-[#F0EBFF]"
+              className="group bg-white rounded-2xl overflow-hidden hover:shadow-2xl transition-all duration-500 border border-[#F0EBFF] animate-slideIn"
             >
               {/* Product Image */}
               <div className="relative h-[320px] overflow-hidden">
-                <div 
+                <div
                   className="absolute inset-0 bg-cover bg-center bg-no-repeat transition-transform duration-700 group-hover:scale-110"
                   style={{ backgroundImage: `url(${product.image})` }}
                 >
                   <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"></div>
                 </div>
-                
+
                 {/* Badges */}
                 <div className="absolute top-4 left-4">
                   {product.featured && (
@@ -233,7 +231,7 @@ const Products = () => {
                     </span>
                   )}
                 </div>
-                
+
                 <div className="absolute top-4 right-4 flex flex-col gap-2">
                   <button className="w-10 h-10 bg-white/90 backdrop-blur-sm rounded-full flex items-center justify-center hover:bg-white transition-colors">
                     <Heart className="w-5 h-5 text-[#5D5A7D]" />
@@ -242,7 +240,7 @@ const Products = () => {
                     <Eye className="w-5 h-5 text-[#5D5A7D]" />
                   </button>
                 </div>
-                
+
                 {/* Add to Cart */}
                 <button className="absolute bottom-4 left-1/2 transform -translate-x-1/2 bg-gradient-to-r from-[#8B5FBF] to-[#FF6B8B] text-white px-8 py-3 rounded-full font-semibold opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center gap-2 hover:shadow-lg">
                   <ShoppingBag className="w-5 h-5" />
@@ -268,12 +266,12 @@ const Products = () => {
                 </div>
 
                 <p className="text-[#5D5A7D] text-sm mb-4 line-clamp-2">{product.description}</p>
-                
+
                 <div className="flex items-center justify-between mb-4">
                   <div className="flex items-center gap-1">
                     <div className="flex">
                       {[...Array(5)].map((_, i) => (
-                        <Star 
+                        <Star
                           key={i}
                           className={`w-4 h-4 ${i < Math.floor(product.rating) ? 'fill-[#FFD700] text-[#FFD700]' : 'text-[#E8E6F0]'}`}
                         />
@@ -281,7 +279,7 @@ const Products = () => {
                     </div>
                     <span className="text-sm text-[#5D5A7D] ml-2">({product.reviews})</span>
                   </div>
-                  
+
                   <div className="flex gap-1">
                     {product.colors.map((color, i) => (
                       <div
@@ -298,7 +296,7 @@ const Products = () => {
                   <span className="text-sm text-[#5D5A7D]">Sizes:</span>
                   <div className="flex gap-1">
                     {product.sizes.map((size) => (
-                      <span 
+                      <span
                         key={size}
                         className="px-2 py-1 text-xs border border-[#F0EBFF] rounded hover:border-[#8B5FBF] hover:text-[#8B5FBF] transition-colors cursor-pointer"
                       >

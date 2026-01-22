@@ -2,6 +2,22 @@ import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, ShoppingBag, Search, User, Heart } from 'lucide-react';
 
+const NavIcon = ({ icon: Icon, label, count, badgeColor }) => (
+  <button className="group flex items-center p-2 rounded-full hover:bg-linear-to-br hover:from-[#8B5FBF] hover:to-[#FF6B8B] transition-all duration-300 ease-in-out hover:shadow-lg">
+    <div className="relative">
+      <Icon className="w-7 h-7 text-[#8B5FBF] group-hover:text-white transition-colors duration-300" strokeWidth={2} />
+      {count !== undefined && (
+        <span className={`absolute -top-1 -right-1 w-4 h-4 text-white text-[10px] rounded-full flex items-center justify-center ${badgeColor} border border-white`}>
+          {count}
+        </span>
+      )}
+    </div>
+    <span className="max-w-0 overflow-hidden group-hover:max-w-xs group-hover:ml-2 opacity-0 group-hover:opacity-100 whitespace-nowrap text-white font-bold text-sm transition-all duration-500 ease-in-out">
+      {label}
+    </span>
+  </button>
+);
+
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [cartCount] = useState(3);
@@ -23,10 +39,10 @@ const Navbar = () => {
           {/* Logo */}
           <Link to="/" className="flex items-center space-x-3 group">
             <div className="relative">
-              <div className="w-10 h-10 bg-gradient-to-br from-[#8B5FBF] to-[#FF6B8B] rounded-lg flex items-center justify-center">
+              <div className="w-10 h-10 bg-linear-to-br from-[#8B5FBF] to-[#FF6B8B] rounded-lg flex items-center justify-center">
                 <span className="text-white font-bold text-lg">RE</span>
               </div>
-              <div className="absolute inset-0 bg-gradient-to-br from-[#8B5FBF] to-[#FF6B8B] rounded-lg blur-md opacity-30 group-hover:opacity-50 transition-opacity"></div>
+              <div className="absolute inset-0 bg-linear-to-br from-[#8B5FBF] to-[#FF6B8B] rounded-lg blur-md opacity-30 group-hover:opacity-50 transition-opacity"></div>
             </div>
             <div className="flex flex-col">
               <span className="text-2xl font-serif font-bold text-[#2D3047] tracking-wide">
@@ -39,16 +55,15 @@ const Navbar = () => {
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-12">
+          <div className="hidden md:flex items-center space-x-8">
             {navLinks.map((link) => (
               <Link
                 key={link.name}
                 to={link.path}
-                className={`font-medium transition-all duration-300 ${
-                  isActive(link.path)
-                    ? 'text-[#8B5FBF] font-semibold border-b-2 border-[#8B5FBF] pb-1'
-                    : 'text-[#5D5A7D] hover:text-[#8B5FBF]'
-                }`}
+                className={`px-5 py-2.5 rounded-full font-bold text-lg transition-all duration-300 transform hover:scale-105 ${isActive(link.path)
+                  ? 'text-[#8B5FBF]'
+                  : 'text-black'
+                  } hover:bg-linear-to-br hover:from-[#8B5FBF] hover:to-[#FF6B8B] hover:text-white hover:shadow-lg`}
               >
                 {link.name}
               </Link>
@@ -56,25 +71,11 @@ const Navbar = () => {
           </div>
 
           {/* Icons */}
-          <div className="hidden md:flex items-center space-x-6">
-            <button className="p-2 hover:bg-[#F8F5FF] rounded-full transition-colors">
-              <Search className="w-5 h-5 text-[#5D5A7D]" />
-            </button>
-            <button className="p-2 hover:bg-[#F8F5FF] rounded-full transition-colors">
-              <User className="w-5 h-5 text-[#5D5A7D]" />
-            </button>
-            <button className="p-2 hover:bg-[#F8F5FF] rounded-full transition-colors relative">
-              <Heart className="w-5 h-5 text-[#5D5A7D]" />
-              <span className="absolute -top-1 -right-1 w-4 h-4 bg-[#FF6B8B] text-white text-[10px] rounded-full flex items-center justify-center">
-                2
-              </span>
-            </button>
-            <button className="p-2 hover:bg-[#F8F5FF] rounded-full transition-colors relative">
-              <ShoppingBag className="w-5 h-5 text-[#5D5A7D]" />
-              <span className="absolute -top-1 -right-1 w-4 h-4 bg-[#8B5FBF] text-white text-[10px] rounded-full flex items-center justify-center">
-                {cartCount}
-              </span>
-            </button>
+          <div className="hidden md:flex items-center space-x-2">
+            <NavIcon icon={Search} label="Search" />
+            <NavIcon icon={User} label="My Profile" />
+            <NavIcon icon={Heart} label="Like" count={2} badgeColor="bg-[#FF6B8B]" />
+            <NavIcon icon={ShoppingBag} label="Shop Now" count={cartCount} badgeColor="bg-[#8B5FBF]" />
           </div>
 
           {/* Mobile menu button */}
@@ -98,11 +99,10 @@ const Navbar = () => {
                 <Link
                   key={link.name}
                   to={link.path}
-                  className={`px-4 py-3 rounded-lg transition-all ${
-                    isActive(link.path)
-                      ? 'bg-[#F8F5FF] text-[#8B5FBF] font-semibold'
-                      : 'text-[#5D5A7D] hover:bg-[#F8F5FF]'
-                  }`}
+                  className={`px-4 py-3 rounded-lg transition-all ${isActive(link.path)
+                    ? 'bg-[#F8F5FF] text-[#8B5FBF] font-semibold'
+                    : 'text-[#5D5A7D] hover:bg-[#F8F5FF]'
+                    }`}
                   onClick={() => setIsMenuOpen(false)}
                 >
                   {link.name}
